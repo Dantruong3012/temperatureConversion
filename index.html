@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Bài Tập chuyển đội nhiệt độ từ Fahrenheit (°F) sang Celsius (°C)
+    </title>
+  </head>
+  <body>
+    <strong style="margin-right: 10px">Fahrenheit (°F)</strong>
+    <input type="number" id="inputTemperture" style="margin-right: 10px" />
+    <button onclick="coverting()">Convert</button> <br /><br />
+    <p id="Result"></p>
+    <script>
+      function coverting() {
+        var inputTemperture = document.getElementById("inputTemperture").value;
+        var Result = (5 / 9) * (inputTemperture - 32);
+        document.getElementById(
+          "Result"
+        ).innerText = `the temperture converted is ${Result.toFixed(2)}`;
+      }
+      // add key event
+      document
+        .getElementById("inputTemperture")
+        .addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            coverting();
+          }
+        });
+    </script>
+  </body>
+</html>
